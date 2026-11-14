@@ -96,7 +96,7 @@ android {
     }
 }
 
-AbiApkPackaging.configure(project, SingleArtifact.APK.INSTANCE)
+//AbiApkPackaging.configure(project, SingleArtifact.APK.INSTANCE)
 
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.aar"])
