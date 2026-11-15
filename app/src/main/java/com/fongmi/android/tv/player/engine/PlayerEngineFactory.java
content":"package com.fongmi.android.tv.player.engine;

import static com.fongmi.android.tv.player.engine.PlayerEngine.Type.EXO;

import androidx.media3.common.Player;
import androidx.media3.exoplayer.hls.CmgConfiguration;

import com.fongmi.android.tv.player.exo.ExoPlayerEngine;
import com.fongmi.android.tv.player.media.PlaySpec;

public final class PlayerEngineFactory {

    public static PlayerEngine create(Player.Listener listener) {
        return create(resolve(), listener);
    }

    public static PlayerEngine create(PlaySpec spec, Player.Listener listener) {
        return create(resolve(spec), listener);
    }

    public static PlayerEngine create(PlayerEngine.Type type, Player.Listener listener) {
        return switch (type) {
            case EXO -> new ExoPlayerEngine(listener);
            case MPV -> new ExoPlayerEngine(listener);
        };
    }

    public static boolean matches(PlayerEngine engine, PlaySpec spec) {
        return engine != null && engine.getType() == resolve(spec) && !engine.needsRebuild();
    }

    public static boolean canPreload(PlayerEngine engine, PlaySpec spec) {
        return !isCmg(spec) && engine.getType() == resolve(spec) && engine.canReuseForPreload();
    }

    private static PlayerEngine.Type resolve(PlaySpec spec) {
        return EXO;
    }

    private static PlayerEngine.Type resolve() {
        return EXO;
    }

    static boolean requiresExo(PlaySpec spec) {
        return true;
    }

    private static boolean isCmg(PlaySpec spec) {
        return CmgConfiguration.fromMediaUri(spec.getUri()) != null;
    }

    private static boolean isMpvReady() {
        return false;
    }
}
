@@ -1,0 +1,76 @@
+package com.fongmi.android.tv.ui.activity;
+
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.fongmi.android.tv.R;
+import com.fongmi.android.tv.databinding.ActivitySettingPlayerBinding;
+import com.fongmi.android.tv.setting.PlayerSetting;
+import com.github.catvod.utils.RuntimeModule;
+
+public class SettingPlayerActivity extends BaseActivity {
+
+    private ActivitySettingPlayerBinding mBinding;
+
+    @Override
+    protected ViewBinding getBinding() {
+        return mBinding = ActivitySettingPlayerBinding.inflate(getLayoutInflater());
+    }
+
+    @Override
+    protected void initView() {
+        setVisible();
+        setPlaybackModeText();
+    }
+
+    @Override
+    protected void initEvent() {
+        mBinding.engine.setOnClickListener(this::setEngine);
+        mBinding.mpvConf.setOnClickListener(this::onMpvConf);
+        mBinding.mpvGpuNext.setOnClickListener(this::setMpvGpuNext);
+        mBinding.mpvVulkan.setOnClickListener(this::setMpvVulkan);
+        mBinding.motion.setOnClickListener(this::setMotion);
+        mBinding.ua.setOnClickListener(this::onUa);
+    }
+
+    private void setVisible() {
+        mBinding.motion.setVisibility(View.GONE);
+        mBinding.mpvConf.setVisibility(View.GONE);
+        mBinding.mpvGpuNext.setVisibility(View.GONE);
+        mBinding.mpvVulkan.setVisibility(View.GONE);
+        mBinding.mpvRow.setVisibility(View.GONE);
+        mBinding.adblock.setNextFocusDownId(R.id.background);
+    }
+
+    private void setEngine(View view) {
+        PlayerSetting.putEngine(PlayerSetting.ENGINE_EXO);
+        setPlaybackModeText();
+        setVisible();
+    }
+
+    private void onMpvConf(View view) {
+        // MPV disabled for this build.
+    }
+
+    private void setMpvGpuNext(View view) {
+        // MPV disabled for this build.
+    }
+
+    private void setMpvVulkan(View view) {
+        // MPV disabled for this build.
+    }
+
+    private void setMotion(View view) {
+        // MPV disabled for this build.
+    }
+
+    private void onUa(View view) {
+        // No-op.
+    }
+
+    private void setPlaybackModeText() {
+        mBinding.engineText.setText(R.string.exo);
+    }
+}
